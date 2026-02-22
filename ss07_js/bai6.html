@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let players = [
+        "P001-Nguyễn Văn A-Thủ môn",
+        "P002-Trần Văn B-Hậu vệ",
+        "P003-Lê Văn C-Tiền vệ",
+        "P004-Phạm Văn D-Tiền đạo",
+        "P005-Hoàng Văn E-Tiền đạo",
+        "P006-Đỗ Văn F-Thủ môn",
+      ];
+
+      function getShortestPlayerName() {
+        if (players.length === 0) return null;
+
+        let shortestName = players[0].split("-")[1];
+
+        for (let i = 1; i < players.length; i++) {
+          let parts = players[i].split("-");
+          let name = parts[1];
+
+          if (name.length < shortestName.length) {
+            shortestName = name;
+          }
+        }
+
+        return shortestName;
+      }
+
+      function countPlayersWithPositionLengthGreaterThan(length) {
+        let count = 0;
+
+        for (let i = 0; i < players.length; i++) {
+          let parts = players[i].split("-");
+          let position = parts[2];
+
+          if (position.length > length) {
+            count++;
+          }
+        }
+
+        return count;
+      }
+
+      console.log("Tên cầu thủ ngắn nhất:");
+      console.log(getShortestPlayerName());
+
+      console.log("\nSố cầu thủ có độ dài tên vị trí > 7:");
+      console.log(countPlayersWithPositionLengthGreaterThan(7));
+      s;
+    </script>
+  </body>
+</html>
